@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "name": "开始节点初始化队名自测工程"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node1",
+        "type": "start",
+        "label": "本场比赛开始",
+        "attr": {
+          "owner": "NONE",
+          "nameA": "清华大学",
+          "nameB": "北京大学",
+          "mainTitle": "本场比赛开始",
+          "subTitle": "2026 华语辩论世界杯 · 小组赛",
+          "enableHostPage": true,
+          "autoNext": false,
+          "motionA": "人工智能的发展利大于弊",
+          "motionB": "人工智能的发展弊大于利"
+        }
+      },
+      {
+        "id": "node2",
+        "type": "timer",
+        "label": "正方一辩开篇立论",
+        "attr": {
+          "owner": "A",
+          "timeA": 150,
+          "timeB": 0,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "mainTitle": "正方一辩开篇立论",
+          "subTitle": "限时2分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node3",
+        "type": "timer",
+        "label": "反方一辩开篇立论",
+        "attr": {
+          "owner": "B",
+          "timeA": 0,
+          "timeB": 150,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "mainTitle": "反方一辩开篇立论",
+          "subTitle": "限时2分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "node1",
+        "target": "node2",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "e2",
+        "source": "node2",
+        "target": "node3",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      }
+    ]
+  },
+  "global": {
+    "bgColor": "#05070c",
+    "bgImageBase64": "",
+    "numberColor": "#ffffff",
+    "fontSize": 120,
+    "borderStyle": "",
+    "warnColor": "#ff3b30",
+    "nameA": "正方",
+    "nameB": "反方",
+    "hotkeys": {}
+  }
+}

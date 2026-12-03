@@ -1,0 +1,93 @@
+{
+  "meta": { "name": "质询环节先手方自测工程" },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node1",
+        "type": "start",
+        "label": "本场比赛开始",
+        "attr": {
+          "owner": "NONE",
+          "nameA": "正方",
+          "nameB": "反方",
+          "motionA": "人工智能的发展利大于弊",
+          "motionB": "人工智能的发展弊大于利",
+          "mainTitle": "本场比赛开始",
+          "subTitle": "质询环节先手方自测",
+          "enableHostPage": true,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node2",
+        "type": "timer",
+        "label": "反四质询正一",
+        "attr": {
+          "owner": "A&B",
+          "timeA": 60,
+          "timeB": 60,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "startSide": "B",
+          "mainTitle": "反四质询正一",
+          "subTitle": "正一分钟，反一分钟（反方先开口）",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node3",
+        "type": "timer",
+        "label": "正四质询反一",
+        "attr": {
+          "owner": "A&B",
+          "timeA": 60,
+          "timeB": 60,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "startSide": "A",
+          "mainTitle": "正四质询反一",
+          "subTitle": "正一分钟，反一分钟（正方先开口）",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node4",
+        "type": "timer",
+        "label": "自由辩论",
+        "attr": {
+          "owner": "A&B",
+          "timeA": 240,
+          "timeB": 240,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "startSide": "A",
+          "mainTitle": "自由辩论",
+          "subTitle": "双方各4分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "node1", "target": "node2", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e2", "source": "node2", "target": "node3", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e3", "source": "node3", "target": "node4", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } }
+    ]
+  },
+  "global": {
+    "bgColor": "#05070c",
+    "bgImageBase64": "",
+    "numberColor": "#ffffff",
+    "fontSize": 120,
+    "borderStyle": "",
+    "warnColor": "#ff3b30",
+    "nameA": "正方",
+    "nameB": "反方",
+    "hotkeys": {}
+  }
+}

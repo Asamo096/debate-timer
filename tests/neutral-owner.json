@@ -1,0 +1,117 @@
+{
+  "meta": { "name": "公共归属（都不属于）自测工程" },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node1",
+        "type": "timer",
+        "label": "A 侧计时",
+        "attr": {
+          "owner": "A",
+          "timeA": 5,
+          "timeB": 0,
+          "warnSec": 2,
+          "enableWarnSound": false,
+          "mainTitle": "正方立论",
+          "subTitle": "A 侧计时 5 秒",
+          "enableHostPage": false,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node2",
+        "type": "timer",
+        "label": "公共计时节点",
+        "attr": {
+          "owner": "NONE",
+          "timeA": 5,
+          "timeB": 5,
+          "warnSec": 2,
+          "enableWarnSound": false,
+          "mainTitle": "本环节不计入双方",
+          "subTitle": "",
+          "enableHostPage": false,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node3",
+        "type": "notice",
+        "label": "公共提示节点",
+        "attr": {
+          "owner": "NONE",
+          "text": "中场休息：请双方选手就位",
+          "enableWarnSound": false,
+          "mainTitle": "中场休息",
+          "subTitle": "",
+          "enableHostPage": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node4",
+        "type": "branch",
+        "label": "公共分支节点",
+        "attr": {
+          "owner": "NONE",
+          "text": "请选择接下来的走向",
+          "mainTitle": "请选择走向",
+          "subTitle": "",
+          "enableHostPage": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node5",
+        "type": "timer",
+        "label": "双方环节",
+        "attr": {
+          "owner": "A&B",
+          "timeA": 3,
+          "timeB": 3,
+          "warnSec": 2,
+          "enableWarnSound": false,
+          "mainTitle": "自由辩论",
+          "subTitle": "双方各 3 秒",
+          "enableHostPage": false,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node6",
+        "type": "end",
+        "label": "公共结束节点",
+        "attr": {
+          "owner": "NONE",
+          "mainTitle": "本场结束",
+          "subTitle": "感谢双方辩手",
+          "enableHostPage": false,
+          "autoNext": false
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "node1", "target": "node2", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e2", "source": "node2", "target": "node3", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e3", "source": "node3", "target": "node4", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e4", "source": "node4", "target": "node5", "label": "", "attr": { "owner": "A", "branchName": "正方继续", "maxLoopCount": 0 } },
+      { "id": "e5", "source": "node4", "target": "node5", "label": "", "attr": { "owner": "B", "branchName": "反方继续", "maxLoopCount": 0 } },
+      { "id": "e6", "source": "node4", "target": "node6", "label": "", "attr": { "owner": "NONE", "branchName": "公共结束", "maxLoopCount": 0 } },
+      { "id": "e7", "source": "node5", "target": "node2", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 2 } }
+    ]
+  },
+  "global": {
+    "bgColor": "#05070c",
+    "bgImageBase64": "",
+    "numberColor": "#ffffff",
+    "fontSize": 120,
+    "borderStyle": "",
+    "warnColor": "#ff3b30",
+    "nameA": "正方",
+    "nameB": "反方",
+    "hotkeys": {}
+  }
+}

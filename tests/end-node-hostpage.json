@@ -1,0 +1,63 @@
+{
+  "meta": { "name": "结束节点标题页自测工程" },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node1",
+        "type": "timer",
+        "label": "A 侧计时",
+        "attr": {
+          "owner": "A",
+          "timeA": 5,
+          "timeB": 0,
+          "warnSec": 2,
+          "enableWarnSound": false,
+          "mainTitle": "正方立论",
+          "subTitle": "5 秒",
+          "enableHostPage": false,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node2",
+        "type": "end",
+        "label": "A 侧结束（仍有出边）",
+        "attr": {
+          "owner": "A",
+          "mainTitle": "正方环节结束",
+          "subTitle": "接下来进入双方环节",
+          "enableHostPage": true,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node3",
+        "type": "end",
+        "label": "本场结束",
+        "attr": {
+          "owner": "NONE",
+          "mainTitle": "本场结束",
+          "subTitle": "感谢双方辩手",
+          "enableHostPage": true,
+          "autoNext": false
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "node1", "target": "node2", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e2", "source": "node2", "target": "node3", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } }
+    ]
+  },
+  "global": {
+    "bgColor": "#05070c",
+    "bgImageBase64": "",
+    "numberColor": "#ffffff",
+    "fontSize": 120,
+    "borderStyle": "",
+    "warnColor": "#ff3b30",
+    "nameA": "正方",
+    "nameB": "反方",
+    "hotkeys": {}
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "meta": {
+    "name": "理学院“求是杯”辩论赛表演赛辩题一"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node1",
+        "type": "timer",
+        "label": "正方一辩开篇立论",
+        "x": 170,
+        "y": 222,
+        "attr": {
+          "owner": "A",
+          "timeA": 150,
+          "timeB": 0,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "正方一辩开篇立论",
+          "subTitle": "限时2分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node2",
+        "type": "timer",
+        "label": "反四质询正一",
+        "x": 170,
+        "y": 354,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 60,
+          "timeB": 60,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "反四质询正一",
+          "subTitle": "双方限时1分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false,
+          "startSide": "B"
+        }
+      },
+      {
+        "id": "node3",
+        "type": "timer",
+        "label": "正四质询反一",
+        "x": 170,
+        "y": 618,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 60,
+          "timeB": 60,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "正四质询反一",
+          "subTitle": "双方限时1分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node4",
+        "type": "timer",
+        "label": "反方一辩开篇立论",
+        "x": 170,
+        "y": 486,
+        "attr": {
+          "owner": "B",
+          "timeA": 0,
+          "timeB": 150,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "反方一辩开篇立论",
+          "subTitle": "限时2分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node17",
+        "type": "timer",
+        "label": "自由辩论",
+        "x": 770,
+        "y": 222,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 240,
+          "timeB": 240,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "自由辩论",
+          "subTitle": "双方各4分钟，交替发言",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false,
+          "startSide": "A"
+        }
+      },
+      {
+        "id": "node18",
+        "type": "timer",
+        "label": "正方四辩总结陈词",
+        "x": 770,
+        "y": 354,
+        "attr": {
+          "owner": "A",
+          "timeA": 180,
+          "timeB": 0,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "正方四辩总结陈词",
+          "subTitle": "限时3分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node19",
+        "type": "timer",
+        "label": "反方四辩总结陈词",
+        "x": 770,
+        "y": 486,
+        "attr": {
+          "owner": "B",
+          "timeA": 0,
+          "timeB": 180,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "反方四辩总结陈词",
+          "subTitle": "限时3分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node20",
+        "type": "start",
+        "label": "辩题一",
+        "x": 170,
+        "y": 90,
+        "attr": {
+          "owner": "NONE",
+          "timeA": 0,
+          "timeB": 0,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "理学院“求是杯”辩论赛",
+          "subTitle": "表演赛",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false,
+          "nameA": "A",
+          "nameB": "B",
+          "motionA": "当代青年，应该适应环境",
+          "motionB": "当代青年，应该改变环境"
+        }
+      },
+      {
+        "id": "node21",
+        "type": "end",
+        "label": "结束节点",
+        "x": 770,
+        "y": 618,
+        "attr": {
+          "owner": "NONE",
+          "timeA": 0,
+          "timeB": 0,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "比赛结束",
+          "subTitle": "感谢双方的精彩发言",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node22",
+        "type": "timer",
+        "label": "反四做立论质询小结",
+        "x": 470,
+        "y": 618,
+        "attr": {
+          "owner": "B",
+          "timeA": 0,
+          "timeB": 60,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "反四做立论质询小结",
+          "subTitle": "限时1分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node23",
+        "type": "timer",
+        "label": "正四做立论质询小结",
+        "x": 470,
+        "y": 486,
+        "attr": {
+          "owner": "A",
+          "timeA": 60,
+          "timeB": 0,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "正四做立论质询小结",
+          "subTitle": "限时1分钟",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node24",
+        "type": "timer",
+        "label": "正二质询反二/反三",
+        "x": 470,
+        "y": 354,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 90,
+          "timeB": 90,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "正二质询反二/反三",
+          "subTitle": "双方限时1分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node25",
+        "type": "timer",
+        "label": "反二质询正二/正三",
+        "x": 470,
+        "y": 222,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 90,
+          "timeB": 90,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "反二质询正二/正三",
+          "subTitle": "双方限时1分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false,
+          "startSide": "B"
+        }
+      },
+      {
+        "id": "node26",
+        "type": "timer",
+        "label": "正三质询反二/反三",
+        "x": 470,
+        "y": 90,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 90,
+          "timeB": 90,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "正三质询反二/反三",
+          "subTitle": "双方限时1分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false,
+          "startSide": "A"
+        }
+      },
+      {
+        "id": "node27",
+        "type": "timer",
+        "label": "反三质询正二/正三",
+        "x": 770,
+        "y": 90,
+        "attr": {
+          "owner": "A&B",
+          "timeA": 90,
+          "timeB": 90,
+          "warnSec": 30,
+          "enableWarnSound": true,
+          "text": "",
+          "mainTitle": "反三质询正二/正三",
+          "subTitle": "双方限时1分30秒",
+          "enableHostPage": true,
+          "autoStartTimer": false,
+          "autoNext": false,
+          "startSide": "B"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "node1",
+        "target": "node2",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "e17",
+        "source": "node17",
+        "target": "node18",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "e18",
+        "source": "node18",
+        "target": "node19",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge1",
+        "source": "node20",
+        "target": "node1",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge2",
+        "source": "node19",
+        "target": "node21",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge3",
+        "source": "node2",
+        "target": "node4",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge4",
+        "source": "node4",
+        "target": "node3",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge5",
+        "source": "node3",
+        "target": "node22",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge6",
+        "source": "node22",
+        "target": "node23",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge7",
+        "source": "node23",
+        "target": "node24",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge8",
+        "source": "node24",
+        "target": "node25",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge9",
+        "source": "node25",
+        "target": "node26",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge10",
+        "source": "node26",
+        "target": "node27",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      },
+      {
+        "id": "edge11",
+        "source": "node27",
+        "target": "node17",
+        "label": "",
+        "attr": {
+          "owner": "A&B",
+          "branchName": "",
+          "maxLoopCount": 0
+        }
+      }
+    ]
+  },
+  "global": {
+    "bgColor": "#000000",
+    "bgImageBase64": "",
+    "numberColor": "#ffffff",
+    "fontSize": 120,
+    "borderStyle": "",
+    "warnColor": "#ff3b30",
+    "nameA": "正方",
+    "nameB": "反方",
+    "hotkeys": {
+      "enterTimer": "",
+      "startTimer": "",
+      "nextNode": "",
+      "prevNode": "",
+      "globalPause": "",
+      "globalReset": "",
+      "resetA": "",
+      "resetB": "",
+      "endAll": "",
+      "freeSwitch": ""
+    }
+  }
+}

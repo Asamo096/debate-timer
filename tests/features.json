@@ -1,0 +1,121 @@
+{
+  "meta": { "name": "全节点类型与循环保护自测工程" },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node1",
+        "type": "timer",
+        "label": "自测计时（自动启动）",
+        "attr": {
+          "owner": "A&B",
+          "timeA": 3,
+          "timeB": 3,
+          "warnSec": 2,
+          "enableWarnSound": false,
+          "mainTitle": "自测计时",
+          "subTitle": "3 秒 / 预警 2 秒",
+          "enableHostPage": false,
+          "autoStartTimer": true,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node2",
+        "type": "branch",
+        "label": "手动分支",
+        "attr": {
+          "owner": "A&B",
+          "mainTitle": "请选择走向",
+          "subTitle": "",
+          "text": "",
+          "enableHostPage": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node3",
+        "type": "notice",
+        "label": "提示节点",
+        "attr": {
+          "owner": "A",
+          "text": "注意：正方剩余时间不足",
+          "enableWarnSound": false,
+          "mainTitle": "时间提醒",
+          "subTitle": "",
+          "enableHostPage": false,
+          "autoNext": true
+        }
+      },
+      {
+        "id": "node4",
+        "type": "mark",
+        "label": "标记节点",
+        "attr": {
+          "owner": "A&B",
+          "text": "本场赛制说明：质询环节双方各自计时",
+          "mainTitle": "赛制说明",
+          "subTitle": "",
+          "enableHostPage": false,
+          "autoNext": true
+        }
+      },
+      {
+        "id": "node5",
+        "type": "pause",
+        "label": "暂停节点",
+        "attr": {
+          "owner": "A&B",
+          "mainTitle": "中场暂停",
+          "subTitle": "等待裁判示意后继续",
+          "enableHostPage": false,
+          "autoNext": false
+        }
+      },
+      {
+        "id": "node6",
+        "type": "end",
+        "label": "结束节点",
+        "attr": {
+          "owner": "A&B",
+          "mainTitle": "本场结束",
+          "subTitle": "感谢双方辩手",
+          "enableHostPage": false,
+          "autoNext": false
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "node1", "target": "node2", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 2 } },
+      { "id": "e2", "source": "node2", "target": "node1", "label": "", "attr": { "owner": "A", "branchName": "正方·再来一轮", "maxLoopCount": 0 } },
+      { "id": "e3", "source": "node2", "target": "node3", "label": "", "attr": { "owner": "A", "branchName": "正方·进入提示", "maxLoopCount": 0 } },
+      { "id": "e4", "source": "node2", "target": "node3", "label": "", "attr": { "owner": "B", "branchName": "反方·进入提示", "maxLoopCount": 0 } },
+      { "id": "e5", "source": "node2", "target": "node4", "label": "", "attr": { "owner": "A&B", "branchName": "双方·静态标记", "maxLoopCount": 0 } },
+      { "id": "e6", "source": "node3", "target": "node4", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e7", "source": "node4", "target": "node5", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } },
+      { "id": "e8", "source": "node5", "target": "node6", "label": "", "attr": { "owner": "A&B", "branchName": "", "maxLoopCount": 0 } }
+    ]
+  },
+  "global": {
+    "bgColor": "#05070c",
+    "bgImageBase64": "",
+    "numberColor": "#ffffff",
+    "fontSize": 130,
+    "borderStyle": "",
+    "warnColor": "#ff3b30",
+    "nameA": "正方",
+    "nameB": "反方",
+    "hotkeys": {
+      "enterTimer": "Enter",
+      "startTimer": "Space",
+      "nextNode": "ArrowRight",
+      "prevNode": "ArrowLeft",
+      "globalStart": "F1",
+      "globalPause": "F2",
+      "globalReset": "F3",
+      "resetA": "F4",
+      "resetB": "F5",
+      "endAll": "Escape",
+      "freeSwitch": "KeyS"
+    }
+  }
+}

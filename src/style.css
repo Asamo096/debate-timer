@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: #0b0f14;
+    color: #e6edf5;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b3a50;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d5170;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply mb-1 block text-xs font-medium text-slate-400;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-ink-500 bg-ink-900 px-2.5 py-1.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-brand-400;
+  }
+  .field-select {
+    @apply w-full rounded-md border border-ink-500 bg-ink-900 px-2.5 py-1.5 text-sm text-slate-100 outline-none transition focus:border-brand-400;
+  }
+  .field-row {
+    @apply mb-3;
+  }
+  .panel-title {
+    @apply flex items-center gap-2 border-b border-ink-600 px-4 py-3 text-sm font-semibold text-slate-200;
+  }
+  .btn {
+    @apply whitespace-nowrap rounded-md border border-ink-500 bg-ink-700 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-brand-400 hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-brand-500 bg-brand-500 text-white hover:border-brand-400 hover:bg-brand-400;
+  }
+  .btn-danger {
+    @apply border-rose-800/70 bg-rose-950/40 text-rose-300 hover:border-rose-500 hover:text-rose-100;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold;
+  }
+}

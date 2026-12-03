@@ -1,0 +1,518 @@
+/* ============================================================
+   辩论赛大屏计时器 · 离线运行样式（零依赖 / 单文件内联）
+   所有颜色与字号来自工程 global 配置，通过 CSS 变量注入。
+   ============================================================ */
+
+.dbg-root {
+  --dbg-bg: #000000;
+  --dbg-number: #ffffff;
+  --dbg-warn: #ff3b30;
+  --dbg-font-size: 120;
+  --dbg-border: 2px solid rgba(255, 255, 255, 0.14);
+  --dbg-panel-bg: rgba(255, 255, 255, 0.035);
+  --dbg-accent-a: #2b7fff;
+  --dbg-accent-b: #ff6b3d;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--dbg-bg);
+  background-size: cover;
+  background-position: center;
+  color: #f5f7fa;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.dbg-root *,
+.dbg-root *::before,
+.dbg-root *::after { box-sizing: border-box; }
+
+/* ---------------------------- 大屏页 ---------------------------- */
+.dbg-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 0;
+}
+
+.dbg-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  min-height: 44px;
+}
+.dbg-hint__label { color: rgba(255, 255, 255, 0.38); }
+.dbg-hint__title {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+  font-size: 17px;
+}
+.dbg-hint__spacer { flex: 1; }
+.dbg-hint__tag {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+.dbg-hint__tag--A { color: var(--dbg-accent-a); }
+.dbg-hint__tag--B { color: var(--dbg-accent-b); }
+.dbg-hint__tag--AB { color: #b48bff; }
+.dbg-hint__tag--NONE { color: #8b93a3; }
+
+/* ---------------------------- 计时器面板 ---------------------------- */
+/*
+ * 面板可见性由「当前环节节点的归属」决定（node.attr.owner），
+ * 由运行时的 applyStageMode() 在 .dbg-root 上打三种模式之一：
+ *   dbg-mode-bothAB  A&B 环节（含尚未开始）→ 双列并排
+ *   dbg-mode-onlyA   归属 A → 仅 A 面板，B 面板 display:none
+ *   dbg-mode-onlyB   归属 B → 仅 B 面板，A 面板 display:none
+ * 隐藏用 display:none（不是 opacity/visibility），不留空白占位格。
+ * 单面板时 grid 收成单列，唯一可见面板自动撑满整屏宽度。
+ */
+.dbg-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px 20px 12px;
+  min-height: 0;
+}
+
+/* 单面板模式：grid 收成单列（空列不存在，不占位） */
+.dbg-root.dbg-mode-onlyA .dbg-stage,
+.dbg-root.dbg-mode-onlyB .dbg-stage {
+  grid-template-columns: 1fr;
+}
+
+/* 单面板模式：另一侧整块不渲染 */
+.dbg-root.dbg-mode-onlyA .dbg-timer[data-side="B"],
+.dbg-root.dbg-mode-onlyB .dbg-timer[data-side="A"] {
+  display: none;
+}
+
+.dbg-timer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4vh;
+  min-height: 0;
+  overflow: hidden;
+  padding: 2.2vh 18px;
+  border-radius: 20px;
+  border: var(--dbg-border);
+  background: var(--dbg-panel-bg);
+  transition: box-shadow 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.dbg-timer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  background: currentColor;
+  opacity: 0.85;
+}
+.dbg-timer[data-side="A"]::before { color: var(--dbg-accent-a); }
+.dbg-timer[data-side="B"]::before { color: var(--dbg-accent-b); }
+
+.dbg-timer__flag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(15px, 1.5vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.55);
+}
+.dbg-timer[data-side="A"] .dbg-timer__flag strong { color: var(--dbg-accent-a); }
+.dbg-timer[data-side="B"] .dbg-timer__flag strong { color: var(--dbg-accent-b); }
+.dbg-timer__flag strong { font-size: 1.15em; }
+
+/* 本侧辩题：由开始节点初始化，为空则不占位 */
+.dbg-timer__motion {
+  max-width: 92%;
+  text-align: center;
+  font-size: clamp(13px, 1.25vw, 22px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.46);
+}
+.dbg-timer__motion:empty { display: none; }
+
+.dbg-timer__name {
+  min-height: 1.4em;
+  max-width: 96%;
+  text-align: center;
+  font-size: clamp(17px, 2vw, 34px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dbg-timer__clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: 100%;
+}
+
+.dbg-timer__digits {
+  font-family: "DIN Alternate", "Bahnschrift", "Roboto Mono", Consolas, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  font-size: min(calc(var(--dbg-font-size) * 1px), 19vw, 34vh);
+  color: var(--dbg-number);
+  text-shadow: 0 0 42px rgba(0, 0, 0, 0.55);
+  transition: color 0.15s linear;
+}
+
+/* 单面板模式：同一套变量体系下放大数字，撑满大屏
+ * 以 --dbg-font-size 的 2 倍为下限（保证「不缩小」），
+ * 以视口宽/高为上限（保证任何屏幕都不溢出、不裁切）。 */
+.dbg-root.dbg-mode-onlyA .dbg-timer__digits,
+.dbg-root.dbg-mode-onlyB .dbg-timer__digits {
+  font-size: min(max(36vw, calc(var(--dbg-font-size) * 2px)), 46vh, 58vw);
+}
+
+/* 单面板模式：标题与状态同步放大，避免与大号数字比例失衡 */
+.dbg-root.dbg-mode-onlyA .dbg-timer__name,
+.dbg-root.dbg-mode-onlyB .dbg-timer__name {
+  font-size: clamp(22px, 2.6vw, 54px);
+}
+
+.dbg-root.dbg-mode-onlyA .dbg-timer__state,
+.dbg-root.dbg-mode-onlyB .dbg-timer__state {
+  font-size: clamp(15px, 1.7vw, 28px);
+}
+
+/* 非计时节点（暂停/提示/分支/标记/结束）：数字位替换为弱化标签 */
+.dbg-timer.is-untimed .dbg-timer__digits {
+  font-size: clamp(18px, 2.2vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: rgba(255, 255, 255, 0.3);
+  text-shadow: none;
+}
+
+/* 非计时标签在单面板模式下同样保持标签尺寸，不随数字放大 */
+.dbg-root.dbg-mode-onlyA .dbg-timer.is-untimed .dbg-timer__digits,
+.dbg-root.dbg-mode-onlyB .dbg-timer.is-untimed .dbg-timer__digits {
+  font-size: clamp(20px, 2.6vw, 46px);
+}
+
+.dbg-timer__state {
+  font-size: clamp(14px, 1.35vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.42);
+  min-height: 1.4em;
+}
+
+
+/* 运行中 */
+.dbg-timer.is-running { box-shadow: 0 0 0 2px currentColor inset, 0 0 34px -8px currentColor; }
+.dbg-timer[data-side="A"].is-running { color: var(--dbg-accent-a); }
+.dbg-timer[data-side="B"].is-running { color: var(--dbg-accent-b); }
+
+/* 预警：数字变色 + 呼吸 */
+.dbg-timer.is-warn .dbg-timer__digits {
+  color: var(--dbg-warn);
+  animation: dbg-breathe 1s ease-in-out infinite;
+}
+.dbg-timer.is-warn .dbg-timer__state { color: var(--dbg-warn); }
+
+@keyframes dbg-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* 时间到 */
+.dbg-timer.is-finished .dbg-timer__digits { color: var(--dbg-warn); }
+.dbg-timer.is-finished .dbg-timer__state { color: var(--dbg-warn); }
+
+/* 已结束：置灰 */
+.dbg-timer.is-ended {
+  filter: grayscale(1);
+  opacity: 0.38;
+}
+.dbg-timer.is-ended .dbg-timer__digits { color: #9aa4b2; }
+
+/* 当前环节高亮 */
+.dbg-timer.is-current {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+/* 说明：大屏上不设任何提示弹层。
+ * 提示 / 标记 / 暂停节点的文字统一由主持人标题页（.dbg-host__text）承载，
+ * 当前环节由顶部提示条（.dbg-hint）指示，避免任何盖住计时器的浮层。
+ */
+
+/* ---------------------------- 分支按钮区 ---------------------------- */
+.dbg-branchbar {
+  display: none;
+  align-items: center;
+  gap: 20px;
+  padding: 6px 22px 12px;
+}
+.dbg-branchbar.is-on { display: flex; }
+
+.dbg-branchgroup { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dbg-branchgroup--left { flex: 1; justify-content: flex-start; }
+.dbg-branchgroup--mid { justify-content: center; }
+.dbg-branchgroup--right { flex: 1; justify-content: flex-end; }
+
+.dbg-branchgroup__label {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.dbg-branch {
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-size: clamp(15px, 1.35vw, 21px);
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.07);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.dbg-branch:hover { background: rgba(255, 255, 255, 0.16); }
+.dbg-branch:active { transform: scale(0.97); }
+.dbg-branch--A { border-color: var(--dbg-accent-a); box-shadow: 0 0 24px -12px var(--dbg-accent-a); }
+.dbg-branch--B { border-color: var(--dbg-accent-b); box-shadow: 0 0 24px -12px var(--dbg-accent-b); }
+.dbg-branch--AB { border-color: #b48bff; }
+
+/* ---------------------------- 底部控制栏 ---------------------------- */
+.dbg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.dbg-btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2f5f8;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+.dbg-btn:hover { background: rgba(255, 255, 255, 0.17); }
+.dbg-btn:active { transform: translateY(1px); }
+.dbg-btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+
+.dbg-btn--primary {
+  background: var(--dbg-accent-a);
+  border-color: var(--dbg-accent-a);
+  color: #fff;
+  box-shadow: 0 6px 26px -12px var(--dbg-accent-a);
+}
+.dbg-btn--primary:hover { background: #4a94ff; }
+.dbg-btn--danger { border-color: rgba(255, 90, 78, 0.6); color: #ff8f85; }
+.dbg-btn--ghost { background: transparent; }
+.dbg-btn--a { border-color: rgba(43, 127, 255, 0.65); color: #8fc0ff; }
+.dbg-btn--b { border-color: rgba(255, 107, 61, 0.65); color: #ffb094; }
+
+.dbg-controls__spacer { flex: 1 1 auto; }
+.dbg-controls__group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dbg-controls__caption {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.32);
+  margin-right: 2px;
+}
+
+.dbg-key {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.72em;
+  font-family: Consolas, Menlo, monospace;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* ---------------------------- 主持人标题页 ---------------------------- */
+.dbg-host {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.4vh;
+  padding: 6vh 6vw;
+  text-align: center;
+}
+.dbg-root.dbg-page-host .dbg-host { display: flex; }
+.dbg-root.dbg-page-host .dbg-screen { display: none; }
+
+/* 标题页不渲染归属标签（公共环节 / 正方环节 …），只保留内容本身 */
+.dbg-host__main {
+  font-size: clamp(34px, 6.2vw, 116px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 6px 48px rgba(0, 0, 0, 0.6);
+}
+.dbg-host__sub {
+  font-size: clamp(18px, 2.3vw, 44px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+}
+.dbg-host__sub:empty { display: none; }
+
+/* 开始节点：标题页上的 A / B 对阵（队名 + 本侧辩题） */
+.dbg-host__teams {
+  display: none;
+  align-items: stretch;
+  gap: clamp(12px, 1.8vw, 40px);
+  margin-top: 1vh;
+}
+.dbg-host__teams.is-on { display: flex; }
+
+.dbg-host__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  max-width: 38vw;
+  padding: clamp(10px, 1.4vh, 24px) clamp(16px, 2.2vw, 44px);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.dbg-host__side--a { border-color: rgba(43, 127, 255, 0.5); }
+.dbg-host__side--b { border-color: rgba(255, 107, 61, 0.5); }
+
+.dbg-host__team {
+  font-size: clamp(20px, 2.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.dbg-host__side--a .dbg-host__team { color: var(--dbg-accent-a); }
+.dbg-host__side--b .dbg-host__team { color: var(--dbg-accent-b); }
+
+.dbg-host__motion {
+  font-size: clamp(14px, 1.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.62);
+}
+.dbg-host__motion:empty { display: none; }
+
+.dbg-host__vs {
+  align-self: center;
+  font-size: clamp(15px, 1.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 提示节点的「提示文字」、标记节点的「展示文本」：在标题页以大号提示块呈现 */
+.dbg-host__text {
+  max-width: 80%;
+  margin-top: 0.6vh;
+  padding: 2.4vh 3.4vw;
+  border-radius: 16px;
+  font-size: clamp(20px, 2.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffe08a;
+  background: rgba(255, 224, 138, 0.08);
+  border: 1px solid rgba(255, 224, 138, 0.32);
+}
+.dbg-host__text:empty { display: none; }
+
+.dbg-host__go {
+  margin-top: 2vh;
+  padding: 18px 62px;
+  border-radius: 14px;
+  border: 1px solid var(--dbg-accent-a);
+  background: var(--dbg-accent-a);
+  color: #fff;
+  font-size: clamp(18px, 1.7vw, 30px);
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  box-shadow: 0 14px 50px -18px var(--dbg-accent-a);
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+.dbg-host__go:hover { background: #4a94ff; }
+.dbg-host__go:active { transform: translateY(2px); }
+
+/* ---------------------------- 浮层提示 ---------------------------- */
+.dbg-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 108px;
+  transform: translate(-50%, 12px);
+  padding: 12px 26px;
+  border-radius: 10px;
+  background: rgba(18, 22, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 30;
+}
+.dbg-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 窄屏（笔记本电脑竖屏 / 小屏调试）回退为上下堆叠 */
+@media (max-aspect-ratio: 4/3) {
+  /* 双面板：上下堆叠 */
+  .dbg-stage { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .dbg-timer__digits { font-size: min(calc(var(--dbg-font-size) * 0.6px), 22vw, 22vh); }
+
+  /* 单面板：只有一行可见，行数同步收成 1 行，不留空行 */
+  .dbg-root.dbg-mode-onlyA .dbg-stage,
+  .dbg-root.dbg-mode-onlyB .dbg-stage {
+    grid-template-rows: 1fr;
+  }
+  .dbg-root.dbg-mode-onlyA .dbg-timer__digits,
+  .dbg-root.dbg-mode-onlyB .dbg-timer__digits {
+    font-size: min(max(34vw, calc(var(--dbg-font-size) * 1.6px)), 40vh, 54vw);
+  }
+}
