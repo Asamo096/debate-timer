@@ -522,17 +522,19 @@ onMounted(() => {
     graph.changeSize(Math.max(200, r.width), Math.max(200, r.height))
   })
   ro.observe(wrapRef.value)
-
-  watch(
-    () => store.rev,
-    () => syncGraph()
-  )
-  watch(
-    () => store.selected,
-    () => applySelection(),
-    { deep: true }
-  )
 })
+
+/* watcher 放在 setup 作用域内（而不是 onMounted 里）：
+ * 这样组件卸载时会被自动回收；写在生命周期回调里会挂到无归属的作用域上，导致泄漏。 */
+watch(
+  () => store.rev,
+  () => syncGraph()
+)
+watch(
+  () => store.selected,
+  () => applySelection(),
+  { deep: true }
+)
 
 function onLinkMouseUp(e) {
   if (!linking || !graph) return

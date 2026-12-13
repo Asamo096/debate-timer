@@ -655,11 +655,6 @@
   function setText(el, str) {
     if (el && el.textContent !== str) el.textContent = str
   }
-  function toggleClass(el, cls, on) {
-    if (!el) return
-    if (on) el.classList.add(cls)
-    else el.classList.remove(cls)
-  }
 
   /* ============================================================
    * 2. 工程归一化（补全缺省值，保证运行期不出现 undefined）
@@ -997,15 +992,15 @@
   }
 
   /**
-   * 非计时节点（提示 / 标记 / 暂停）的自动流转。
-   * 这些节点固定经过主持人标题页，标题页要留给主持人介绍环节，
-   * 因此只有真正切到大屏页之后才开始计时自动流转。
+   * 非计时节点（开始 / 提示 / 标记 / 暂停）的自动流转。
+   * 这些节点固定经过主持人标题页，标题页本身就是该环节唯一的展示，
+   * 所以从「进入节点」起就开始计时：勾了 autoNext 才会自动往下走（缺省不勾）。
+   * 分支 / 结束节点不参与（分支要人工选、结束无去处）。
    */
   function scheduleNonTimerAutoNext(node) {
     if (!node) return
     if (node.type === TYPE.TIMER || node.type === TYPE.BRANCH || node.type === TYPE.END) return
     if (!node.attr.autoNext) return
-    if (S.page !== 'screen') return
     clearAutoNextTimer()
     S.autoNextTimer = global.setTimeout(function () {
       S.autoNextTimer = null
@@ -1249,10 +1244,6 @@
   }
 
   /* --------------------------- 流程流转 --------------------------- */
-  function currentNode() {
-    return S.pointerNode
-  }
-
   /** 沿边前进（含循环保护） */
   function travel(edge) {
     var target = S.nodeById[edge.target]
@@ -1827,6 +1818,10 @@
 
   function onKeyDown(e) {
     if (!S) return
+    /* 长按按键时浏览器会以约 30 次/秒持续派发 repeat 事件。
+     * 若不过滤，按住 → 会一口气跳过好几个环节（按键卡住时甚至刷完整个赛程）。
+     * 因此只响应「按下」的那一次，长按重复一律忽略。 */
+    if (e.repeat) return
     var map = S.hotkeyMap
     var action = map[e.code]
     if (!action) return
@@ -1849,7 +1844,8 @@
     refs.toast.classList.add('is-on')
     if (toastTimer) global.clearTimeout(toastTimer)
     toastTimer = global.setTimeout(function () {
-      refs.toast.classList.remove('is-on')
+      toastTimer = null
+      if (refs.toast) refs.toast.classList.remove('is-on')
     }, 2200)
   }
 
@@ -1903,6 +1899,11 @@
    * ============================================================ */
   function mount(el, project, options) {
     options = options || {}
+    /* 同一页面重复挂载时，先停掉上一次的主循环，避免两个定时器同时对同一份状态 tick */
+    if (tickTimer) {
+      global.clearInterval(tickTimer)
+      tickTimer = null
+    }
     var proj = normalizeProject(project)
 
     var nodeById = {}
@@ -1996,7 +1997,14 @@
         global.removeEventListener('keydown', onKeyDown)
         global.removeEventListener('pointerdown', onFirstGesture)
         global.removeEventListener('keydown', onFirstGesture)
-        if (tickTimer) global.clearInterval(tickTimer)
+        if (tickTimer) {
+          global.clearInterval(tickTimer)
+          tickTimer = null
+        }
+        if (toastTimer) {
+          global.clearTimeout(toastTimer)
+          toastTimer = null
+        }
         clearAutoNextTimer()
         rootEl.innerHTML = ''
         rootEl.classList.remove('dbg-root', 'dbg-page-host')

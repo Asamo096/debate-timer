@@ -43,7 +43,14 @@ const hint = computed(() => {
 
 function commit() {
   focused.value = false
-  const sec = parseTime(text.value)
+  const raw = String(text.value).trim()
+  /* 格式无效（例如把冒号打成字母 O）时回退到原值，
+   * 不要静默把已有时长清成 0 —— 赛程里少一个环节的时长很难被发现。 */
+  if (raw && !isValidTime(raw)) {
+    text.value = fmtClock(props.modelValue)
+    return
+  }
+  const sec = parseTime(raw)
   text.value = fmtClock(sec)
   if (sec !== props.modelValue) emit('update:modelValue', sec)
 }

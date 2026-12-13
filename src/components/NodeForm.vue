@@ -10,8 +10,11 @@
 
     <!-- 基础 -->
     <div class="field-row">
-      <label class="field-label">节点标签（画布显示名）</label>
+      <label class="field-label">节点标签（流程内标识）</label>
       <input class="field-input" :value="node.label" @input="set('label', $event.target.value)" />
+      <p class="mt-1 text-[11px] leading-relaxed text-slate-500">
+        画布上显示的是下面的<b>主标题</b>（为空时才回退用这里的标签），标签主要用作流程内标识与默认主标题。
+      </p>
     </div>
 
     <div class="field-row">
@@ -22,7 +25,7 @@
       <p class="mt-1 text-[11px] leading-relaxed text-slate-500">
         A → 仅 ctxA 执行，B 保持原状态不变；B → 反之；A&B → 双方各自独立进入并独立预警；<br />
         <span class="text-slate-400">都不属于</span> → 公共环节：流程照常经过，但两侧计时器都不介入（不重置、不计时、不预警），
-        该节点内容以大屏居中横幅呈现，适合中场休息、评委点评、主持人串场等中立环节。
+        节点内容由主持人标题页承载，适合中场休息、评委点评、主持人串场等中立环节。
       </p>
     </div>
 
@@ -67,7 +70,7 @@
           <option value="B">B 侧（{{ store.global.nameB }}）先开始</option>
         </select>
         <p class="mt-1 text-[11px] leading-relaxed text-slate-500">
-          归属 A&amp;B 的计价环节（如质询、自由辩论）两侧都有计时：点【开始本环节】时先启动这里选的一侧，
+          归属 A&amp;B 的计时环节（如质询、自由辩论）两侧都有计时：点【开始本环节】时先启动这里选的一侧，
           另一侧由【切换双方】接管，双方不会同时运行。
         </p>
       </div>
@@ -148,14 +151,16 @@
         label="进入节点后自动启动计时"
         @update:model-value="setAttr('autoStartTimer', $event)"
       />
-      <Toggle
-        :model-value="attr.autoNext"
-        label="节点结束后自动进入下一环节"
-        @update:model-value="setAttr('autoNext', $event)"
-      />
-      <p v-if="node.type !== 'timer' && attr.autoNext" class="text-[11px] text-slate-500">
-        非计时节点勾选后，到达该节点约 2 秒自动流转到下一环节。
-      </p>
+      <template v-if="node.type !== 'branch' && node.type !== 'end'">
+        <Toggle
+          :model-value="attr.autoNext"
+          label="节点结束后自动进入下一环节"
+          @update:model-value="setAttr('autoNext', $event)"
+        />
+        <p v-if="node.type !== 'timer' && attr.autoNext" class="text-[11px] text-slate-500">
+          非计时节点勾选后，进入该节点约 2 秒自动流转到下一环节。
+        </p>
+      </template>
     </div>
 
     <!-- 操作 -->
@@ -179,7 +184,7 @@ defineEmits(['remove', 'duplicate'])
 const store = useProjectStore()
 const attr = computed(() => props.node.attr)
 const meta = computed(() => NODE_TYPE_MAP[props.node.type] || NODE_TYPE_MAP.timer)
-/** 暂停 / 提示 / 标记节点固定启用主持人标题页 */
+/** 开始 / 暂停 / 提示 / 标记 / 结束节点固定启用主持人标题页 */
 const hostPageForced = computed(() => isHostPageForced(props.node.type))
 
 function set(key, value) {

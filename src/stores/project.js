@@ -3,7 +3,7 @@
  * 约定：store 是唯一数据源；G6 画布只做呈现与交互，变更一律回写 store。
  */
 import { defineStore } from 'pinia'
-import { GLOBAL_DEFAULT, defaultAttr, NODE_TYPE_MAP } from '@/core/constants.js'
+import { GLOBAL_DEFAULT } from '@/core/constants.js'
 import {
   autoLayout,
   createEmptyProject,
@@ -41,7 +41,6 @@ export const useProjectStore = defineStore('project', {
 
   getters: {
     nodeById: (s) => (id) => s.nodes.find((n) => n.id === id),
-    edgeById: (s) => (id) => s.edges.find((e) => e.id === id),
     selectedNode(s) {
       return s.selected.type === 'node' ? s.nodes.find((n) => n.id === s.selected.id) || null : null
     },
@@ -267,16 +266,5 @@ export const useProjectStore = defineStore('project', {
       this.touch()
     },
 
-    /* 供属性面板读取节点类型的展示信息 */
-    typeMeta(type) {
-      return NODE_TYPE_MAP[type] || NODE_TYPE_MAP.timer
-    },
-
-    ensureAttrDefaults(node) {
-      const base = defaultAttr(node.type)
-      Object.keys(base).forEach((k) => {
-        if (node.attr[k] === undefined) node.attr[k] = base[k]
-      })
-    }
   }
 })
