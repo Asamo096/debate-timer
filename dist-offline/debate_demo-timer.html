@@ -1179,6 +1179,23 @@
   }
 
   /**
+   * 双方计时环节里，某一侧时间耗尽时把发言权交给另一侧。
+   * 只在「当前环节是双方计时节点、指针仍停在该节点、另一侧确实还有时间」时生效。
+   */
+  function handoverOnExhausted(finishedKey) {
+    var node = S.pointerNode
+    if (!node || node.id !== S.pointer) return
+    if (!isFreeNode(node)) return
+    var otherKey = finishedKey === 'A' ? 'B' : 'A'
+    var other = S[otherKey]
+    if (other.ended || other.status === 'running') return
+    if (other.nodeId !== node.id) return
+    if (!(other.remaining > 0.02)) return
+    if (!startCtx(otherKey)) return
+    toast(S.global['name' + finishedKey] + ' 时间已用尽 · 发言权 → ' + S.global['name' + otherKey])
+  }
+
+  /**
    * 自由辩切换双方（无提示音）
    *  A 运行 B 暂停 -> A 暂停 B 立即启动
    *  B 运行 A 暂停 -> B 暂停 A 立即启动
@@ -1192,26 +1209,41 @@
     }
     var a = S.A
     var b = S.B
+    /* 目标一侧时间已用尽时不做切换：保持当前一侧继续跑。
+     * 否则会出现「点一下双方都停住」，也就是切换看似失灵的情况。 */
     if (a.status === 'running') {
+      if (b.ended || !(b.remaining > 0.02)) {
+        toast(S.global.nameB + ' 时间已用尽 · ' + S.global.nameA + ' 继续')
+        render()
+        return
+      }
       pauseCtx('A')
-      if (b.remaining > 0.02 && !b.ended) startCtx('B')
+      startCtx('B')
       toast('发言权 → ' + S.global.nameB)
     } else if (b.status === 'running') {
+      if (a.ended || !(a.remaining > 0.02)) {
+        toast(S.global.nameA + ' 时间已用尽 · ' + S.global.nameB + ' 继续')
+        render()
+        return
+      }
       pauseCtx('B')
-      if (a.remaining > 0.02 && !a.ended) startCtx('A')
+      startCtx('A')
       toast('发言权 → ' + S.global.nameA)
     } else {
-      /* 双方都暂停 / 未启动：启动先手方，先手方时间已用尽则启另一方 */
+      /* 双方都停着：启动先手方；先手方已用尽则启另一方；两侧都用尽则提示 */
       var order = sideOrder(S.pointerNode)
+      var started = false
       for (var i = 0; i < order.length; i++) {
         var key = order[i]
         var c = S[key]
         if (c.remaining > 0.02 && !c.ended) {
           startCtx(key)
           toast('发言权 → ' + S.global['name' + key])
+          started = true
           break
         }
       }
+      if (!started) toast('双方时间均已用尽')
     }
     render()
   }
@@ -1847,6 +1879,9 @@
         c.endAt = 0
         dirty = true
         Sound.end()
+        /* 双方计时环节：一方时间耗尽，发言权立即交给另一方，
+         * 否则两侧会同时停在表上（裁判得再点一次【切换双方】才恢复）。 */
+        handoverOnExhausted(k)
         maybeAutoNext(c.node)
       }
     })
